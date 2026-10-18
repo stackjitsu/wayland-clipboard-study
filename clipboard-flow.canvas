@@ -1,0 +1,23 @@
+{
+	"nodes":[
+		{"id":"capture-lane","type":"text","text":"## Capture\nKWin API card is the shared compositor.","x":0,"y":65,"width":300,"height":80,"color":"6"},
+		{"id":"source-app","type":"text","text":"## Source app\nOwns the current clipboard selection and writes the requested MIME representation.","x":0,"y":180,"width":300,"height":180,"color":"1"},
+		{"id":"compositor-capture-api","type":"file","file":"clipboard-apis.md","subpath":"#KWin / Wayland compositor — API","x":400,"y":180,"width":300,"height":180,"color":"6"},
+		{"id":"capture-api","type":"file","file":"clipboard-apis.md","subpath":"#Clipboard manager capture — API","x":800,"y":180,"width":300,"height":180,"color":"5"},
+		{"id":"history","type":"text","text":"## In-memory history\nStore each captured payload with its MIME type. A chosen entry feeds write-back.","x":1200,"y":400,"width":300,"height":180,"color":"4"},
+		{"id":"restore-lane","type":"text","text":"## Restore / Write-back\nSame shared KWin compositor as in Capture.","x":0,"y":520,"width":300,"height":80,"color":"6"},
+		{"id":"paste-target","type":"text","text":"## Paste target\nChooses an advertised MIME type and reads the selected bytes.","x":0,"y":630,"width":300,"height":180,"color":"2"},
+		{"id":"compositor-restore-api","type":"file","file":"clipboard-apis.md","subpath":"#KWin / Wayland compositor — API","x":400,"y":630,"width":300,"height":180,"color":"6"},
+		{"id":"writeback-api","type":"file","file":"clipboard-apis.md","subpath":"#Clipboard manager write-back — API","x":800,"y":630,"width":300,"height":180,"color":"5"}
+	],
+	"edges":[
+		{"id":"app-compositor-control","fromNode":"source-app","fromSide":"right","toNode":"compositor-capture-api","toSide":"left","color":"6","label":"control · selection / MIME"},
+		{"id":"compositor-capture-control","fromNode":"compositor-capture-api","fromSide":"right","toNode":"capture-api","toSide":"left","color":"6","label":"control · offer / MIME / receive request"},
+		{"id":"source-payload","fromNode":"source-app","fromSide":"bottom","toNode":"capture-api","toSide":"bottom","color":"4","label":"payload · one-shot pipe/fd"},
+		{"id":"capture-history","fromNode":"capture-api","fromSide":"right","toNode":"history","toSide":"left","color":"4","label":"stored payload + MIME"},
+		{"id":"history-writeback","fromNode":"history","fromSide":"bottom","toNode":"writeback-api","toSide":"top","color":"4","label":"chosen entry · MIME + payload"},
+		{"id":"writeback-compositor-control","fromNode":"writeback-api","fromSide":"left","toNode":"compositor-restore-api","toSide":"right","color":"6","label":"control · publish selection / MIME"},
+		{"id":"compositor-target-control","fromNode":"compositor-restore-api","fromSide":"left","toNode":"paste-target","toSide":"right","color":"6","label":"control · selection / MIME"},
+		{"id":"writeback-payload","fromNode":"writeback-api","fromSide":"bottom","toNode":"paste-target","toSide":"bottom","color":"4","label":"payload · one-shot pipe/fd"}
+	]
+}
